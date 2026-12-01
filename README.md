@@ -1,0 +1,3 @@
+[![](https://make.fun/badge/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08.svg)](https://make.fun/bounty/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08)
+[![](https://make.fun/badge/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08/AryFlows/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08-golf/rank.svg)](https://make.fun/bounty/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08)
+[![](https://make.fun/badge/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08/AryFlows/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08-golf/reward.svg)](https://make.fun/bounty/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08)
