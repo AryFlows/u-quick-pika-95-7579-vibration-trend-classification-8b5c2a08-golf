@@ -22,15 +22,15 @@ def C(t,v):
  T=[t[i] for i in range(n) if x[i]>h];X=[x[i] for i in range(n) if x[i]>h]
  A=0
  def rc(t,x,bc,loose=0):
-  n=len(x)
-  if n<3 or x[-1]<=bc+.38:return 0
+  n=len(x);th=bc+.34
+  if n<3 or x[-1]<=th:return 0
   fi=n-1
-  while fi>0 and x[fi-1]>bc+.38:fi-=1
-  if fi>=2 and x[fi-1]>bc+.2 and x[fi-2]>bc+.38:
+  while fi>0 and x[fi-1]>th:fi-=1
+  if fi>=2 and x[fi-1]>bc+.2 and x[fi-2]>th:
    fj=fi-1
-   while fj>0 and x[fj-1]>bc+.38:fj-=1
-   if sum(z>bc+.38 for z in x[fj:])<=5:fi=fj
-  if not 2<=sum(z>bc+.38 for z in x[fi:])<=5:return 0
+   while fj>0 and x[fj-1]>th:fj-=1
+   if sum(z>th for z in x[fj:])<=5:fi=fj
+  if not 2<=sum(z>th for z in x[fi:])<=5:return 0
   tail=x[fi:]
   if M(tail)<=bc+.45:return 0
   if M(tail[len(tail)//2:])<M(tail[:len(tail)//2])-.2852:return 2
@@ -81,7 +81,7 @@ def C(t,v):
  for kk in range(1,b):
   if fi[kk]<6 or n-fi[kk]<7 or t[fi[kk]-1]-t[0]<10 or t[-1]-t[fi[kk]]<14:continue
   d75=PQ(suf_s[kk],.75)-PQ(pre_s[kk-1],.75);d25=PQ(suf_s[kk],.25)-PQ(pre_s[kk-1],.25);sh=.5*(d75+d25)
-  if sh>=.1398 and min(d75,d25)>=.03 and MQ(suf_s[kk])-MQ(pre_s[kk-1])>=.08 and sh>best[0]:best=(sh,kk)
+  if min(d75,d25)>=.05 and sh>=.18 and MQ(suf_s[kk])-MQ(pre_s[kk-1])>=.08 and sh>best[0]:best=(sh,kk)
  if best[1]<0:
   st=rc(t,x,bc)
   return ('insufficient_data',None) if st==1 else ('no_change',None)
@@ -216,11 +216,9 @@ def C(t,v):
    exc=exceed()
    if exc is not None:
     ex=exc-2
-    if ex<onset-12:
-     ej=BL(t,exc)
-     ej2=ej
-     while ej2<n and t[ej2]<t[ej]+12:ej2+=1
-     if ej2<n and M(x[ej2:ej2+7])>pre75+.1:onset=ex
+    if onset-ex>6:
+     sg=[cm[i] for i in range(b) if ex<=ct[i]<=onset]
+     if len(sg)>=2 and M(sg)>pre75+.06:onset=ex
     elif ex>onset:onset+=min(ex-onset,2)
   kind='sustained_rise';pl=end_level
  else:
